@@ -178,3 +178,33 @@
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.gw,.menu-button,.hero-links,.site-header{display:none}}
+.biography{border-top:1px solid var(--line);padding:26px 0 34px}
+.biography .section-head{margin-bottom:20px;display:block}
+.biography .index{display:none}
+.biography .bio-grid{margin-left:0;grid-template-columns:1fr 1.15fr}
+.biography .bio-grid p{font-size:16px;margin:0 0 12px}
+.biography .hero-methods{padding-top:10px}
+.gw-model{font:500 14px/1.45 var(--sans);color:var(--sea)}
+.gw-params .gw-line{justify-content:flex-start;gap:6px}
+.gw-params output{margin-left:auto}
+.gw-note{font:14px/1.6 var(--mono);white-space:pre-wrap}
+.gw-scene #gw-trace{position:absolute;inset:0;pointer-events:none;z-index:0}
+.gw-scene #gw-bodies{font:13px var(--mono)}
+.gw-track{overflow:clip}
+.gw-track input:focus-visible{outline-offset:-2px}
+@media(max-width:950px){.biography .bio-grid{grid-template-columns:1fr;gap:20px}}
+@media(max-width:800px){
+ .gw-params{grid-template-columns:1fr 1fr;gap:12px}
+ .gw-params .gw-model,.gw-params .gw-slider,.gw-params .gw-note{grid-column:1/-1}
+ .gw-params .gw-ratio{grid-column:auto;grid-row:auto}
+ .gw-params .gw-ratio .gw-line{min-height:38px;font-size:13px}
+ .gw-options button{font-size:13px}
+ .gw-note{min-height:0}
+ .gw-slider input{margin:0}
+}
+@media(max-width:420px){
+ .gw-controls{gap:4px}.gw #gw-sound svg{display:none}
+ .gw-options button{font-size:12px}.gw-params .gw-ratio .gw-line{font-size:12px}
+ .gw-params{gap:8px}.gw-scene #gw-bodies{font-size:11px}
+ .gw-meter span{font-size:11px}
+}

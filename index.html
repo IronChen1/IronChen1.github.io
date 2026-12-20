@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Changkai Chen, Ph.D. student at Beijing Normal University. Black hole perturbation theory, EMRI waveforms and quasinormal modes. Explore a binary black hole merger and its gravitational waves.">
+  <meta name="description" content="Changkai Chen, Ph.D. student at Beijing Normal University. Black hole perturbation theory, EMRI waveforms and quasinormal modes. Explore eccentric Kerr inspirals and their gravitational waves.">
   <title>Changkai Chen · Black holes & gravitational waves</title>
   <link rel="canonical" href="https://ironchen1.github.io/">
   <link rel="alternate" hreflang="zh" href="https://ironchen1.github.io/zh.html">
-  <link rel="stylesheet" href="styles.css?v=20261220a">
+  <link rel="stylesheet" href="styles.css?v=20261220emri">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Changkai Chen","alternateName":"陈昌凯","url":"https://ironchen1.github.io/","email":"mailto:ckchen@mail.bnu.edu.cn","affiliation":{"@type":"CollegeOrUniversity","name":"Beijing Normal University"},"sameAs":["https://www.researchgate.net/profile/Changkai-Chen","https://inspirehep.net/authors/2769419?ui-citation-summary=true","https://github.com/IronChen1","https://orcid.org/0000-0002-4023-0682","https://scholar.google.com/citations?user=2WpuOF4AAAAJ"],"knowsAbout":["Black-hole perturbation theory","Gravitational waves","Kerr black holes","Quasinormal modes"]}</script>
-  <link rel="stylesheet" href="merger.css?v=20261220a">
+  <link rel="stylesheet" href="merger.css?v=20261220emri">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <script defer src="assets/waveforms.js?v=1"></script>
-  <script defer src="assets/orbit.js?v=20261220a"></script>
-  <script defer src="assets/merger.js?v=20261220a"></script>
+  <script defer src="assets/emri-data.js?v=1"></script>
+  <script defer src="assets/orbit.js?v=20261220emri"></script>
+  <script defer src="assets/emri.js?v=20261220emri"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -29,7 +29,7 @@
       <h1><span class="latin-name">Changkai <em>Chen</em></span><span class="han-name" lang="zh-CN">陈昌凯</span></h1>
       <p class="hero-intro">I study how black holes emit gravitational waves and how their quasinormal modes shape the ringdown. My research focuses on black hole perturbation theory and waveform modelling for extreme-mass-ratio inspirals (EMRIs).</p>
       <div class="hero-links">
-        <a class="button-primary" href="#waveform"><svg class="icon icon-play" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6 3.5 21 12 6 20.5Z"/></svg> Explore the waveform</a>
+        <a class="button-primary" href="#waveform"><svg class="icon icon-play" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6 3.5 21 12 6 20.5Z"/></svg> Explore EMRI waveforms</a>
         <a href="https://inspirehep.net/authors/2769419?ui-citation-summary=true" target="_blank" rel="noopener noreferrer">INSPIRE</a>
         <a href="https://github.com/IronChen1" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:ckchen@mail.bnu.edu.cn">Email</a>
@@ -37,58 +37,63 @@
     </div>
     <figure class="hero-visual"><div class="portrait-frame"><img alt="Changkai Chen" height="441" src="assets/photo.jpg" width="358"/></div></figure>
   </section>
+  <section class="section wrap biography" id="about">
+    <div class="section-head"><span class="index">Background</span><h2>Education and appointments</h2></div>
+    <div class="bio-grid"><div><p>I began by developing high-order numerical methods for fluid dynamics with Prof. Xiaohua Zhang. During my master’s studies with Prof. Jiliang Jing, I used these numerical skills to calculate gravitational radiation from black hole orbits. My doctoral research with Prof. Zhoujian Cao extends this work to EMRI waveforms and black hole spectroscopy.</p><div class="hero-methods"><strong>Research methods</strong><span>Analytical connection formulas · scattering boundary conditions · source integration · high-order numerical evolution</span></div></div><div class="timeline hero-timeline"><div><time>2025 — present</time><span>Ph.D. in Astronomy · Beijing Normal University<span class="degree-note">Expected June 2027</span></span></div><div><time>2024 — 2025</time><span>Research Assistant · Hunan Normal University</span></div><div><time>2021 — 2024</time><span>M.Sc. in Astronomy · Hunan Normal University</span></div><div><time>2016 — 2020</time><span>B.Sc. in Physics · China Three Gorges University</span></div></div></div>
+  </section>
   <section id="waveform" class="gw" aria-labelledby="gw-title">
     <div class="gw-inner wrap">
       <div class="gw-head">
-        <h2 id="gw-title">Binary black hole <em>merger</em></h2>
-        <div class="gw-stages" role="group" aria-label="Jump to a stage"><button type="button" data-jump="0" aria-pressed="true">Inspiral</button><button type="button" data-jump="1" aria-pressed="false">Merger</button><button type="button" data-jump="2" aria-pressed="false">Ringdown</button></div>
+        <h2 id="gw-title">Eccentric <em>EMRI waveforms</em></h2>
+        <div class="gw-stages" role="group" aria-label="Time since the start of the inspiral model"><button type="button" data-jump="0" aria-pressed="true">Day 0</button><button type="button" data-jump="1" aria-pressed="false">Day 180</button><button type="button" data-jump="2" aria-pressed="false">Day 320</button></div>
         <button type="button" id="gw-full" class="gw-plain" aria-label="Full screen" title="Full screen"><svg class="icon icon-full" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg><svg class="icon icon-exit" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4v6H4m10-6v6h6M4 14h6v6m10-6h-6v6"/></svg></button>
       </div>
       <div class="gw-layout">
         <div class="gw-scene">
-          <canvas id="gw-orbit" width="880" height="340" role="img" aria-label="Schematic orbital motion and outward propagation of gravitational waves"></canvas>
-          <div class="gw-meter"><div><span>GW frequency</span><b id="gw-frequency">32.2</b> Hz</div><div><span>Time from peak</span><b id="gw-time">−212.8</b> ms</div></div>
-          <span class="gw-schematic">Orbital illustration</span>
-          <div id="gw-bodies">30 + 30 M☉</div>
+          <canvas id="gw-orbit" width="880" height="340" role="img" aria-label="Equatorial Kerr orbit with an enlarged compact object"></canvas>
+          <canvas id="gw-trace" aria-hidden="true"></canvas>
+          <div class="gw-meter"><div><span>Azimuthal harmonic · 2f<sub>φ</sub></span><b id="gw-frequency">3.00</b> mHz</div>
+          <div><span>Window time</span><b id="gw-time">0.0</b> min</div></div>
+          <span class="gw-schematic">Equatorial plane · schematic</span>
+          <div id="gw-bodies"></div>
         </div>
         <div class="gw-params">
-          <div class="gw-slider"><div class="gw-line"><label for="gw-mass">Total mass</label><output id="gw-mass-out" for="gw-mass">60 M☉</output></div>
-        <input type="range" id="gw-mass" min="20" max="150" step="1" value="60"></div>
-          <div class="gw-ratio"><div class="gw-line"><span id="gw-q-label">Mass ratio <i>q</i></span><span id="gw-q-value">1 : 1</span></div>
-            <div role="group" aria-labelledby="gw-q-label" class="gw-options"><button type="button" data-ratio="1" aria-label="1 to 1" aria-pressed="true">1</button><button type="button" data-ratio="1.5" aria-label="1.5 to 1" aria-pressed="false">1.5</button><button type="button" data-ratio="2" aria-label="2 to 1" aria-pressed="false">2</button><button type="button" data-ratio="3" aria-label="3 to 1" aria-pressed="false">3</button><button type="button" data-ratio="4" aria-label="4 to 1" aria-pressed="false">4</button><button type="button" data-ratio="6" aria-label="6 to 1" aria-pressed="false">6</button><button type="button" data-ratio="8" aria-label="8 to 1" aria-pressed="false">8</button></div>
-          </div>
-          <div class="gw-slider"><div class="gw-line"><label for="gw-inclination">Inclination</label><output id="gw-inclination-out" for="gw-inclination">30°</output></div>
-        <input type="range" id="gw-inclination" min="0" max="90" step="1" value="30"></div>
-          <div class="gw-note" id="gw-insight">As the orbit shrinks, the gravitational-wave frequency rises.</div>
+          <div class="gw-model">FastEMRIWaveforms · Teukolsky</div>
+          <div class="gw-ratio"><div class="gw-line" id="gw-ecc-label">Initial eccentricity <i>e₀</i></div>
+            <div role="group" aria-labelledby="gw-ecc-label" class="gw-options"><button type="button" data-ecc="0" aria-pressed="false">0.1</button><button type="button" data-ecc="1" aria-pressed="true">0.3</button><button type="button" data-ecc="2" aria-pressed="false">0.5</button></div></div>
+          <div class="gw-ratio"><div class="gw-line" id="gw-view-label">Viewing angle from spin axis <i>θ</i></div>
+            <div role="group" aria-labelledby="gw-view-label" class="gw-options"><button type="button" data-view="0" aria-pressed="false">15°</button><button type="button" data-view="1" aria-pressed="true">45°</button><button type="button" data-view="2" aria-pressed="false">75°</button><button type="button" data-view="3" aria-pressed="false">90°</button></div></div>
+          <div class="gw-slider"><div class="gw-line"><label for="gw-distance">Luminosity distance</label><output id="gw-distance-out" for="gw-distance">1.0 Gpc</output></div>
+          <input type="range" id="gw-distance" min="0.5" max="3" step="0.1" value="1"></div>
+          <div class="gw-note" id="gw-insight"></div>
         </div>
         <div class="gw-signal">
           <div class="gw-scale">
-            <span class="gw-strain">Strain (10<sup>−21</sup>)</span>
+            <span class="gw-strain">Strain (10<sup>−22</sup>)</span>
             <div class="gw-legend" role="group" aria-label="Polarisations">
               <button type="button" data-pol="plus" aria-pressed="true" aria-label="Plus polarisation"><span></span>h<sub>+</sub></button>
               <button type="button" data-pol="cross" aria-pressed="true" aria-label="Cross polarisation"><span></span>h<sub>×</sub></button>
             </div>
-            <button type="button" class="gw-zoom" id="gw-zoom" aria-pressed="false">Zoom in on peak</button>
+            <button type="button" class="gw-zoom" id="gw-zoom" aria-pressed="false">Zoom to 10 min</button>
           </div>
           <div class="gw-track">
             <canvas id="gw-plot" width="1080" height="140" aria-hidden="true"></canvas>
             <canvas id="gw-pointer" width="1080" height="140" aria-hidden="true"></canvas>
-            <input type="range" id="gw-seek" min="-720" max="56" step="0.1" value="-720" aria-label="Scrub the waveform, time relative to peak" aria-describedby="gw-hint">
+            <input type="range" id="gw-seek" min="0" max="3600" step="1" value="0" aria-label="Time in waveform window" aria-describedby="gw-hint">
           </div>
           <div class="gw-controls">
             <button class="gw-play" type="button" id="gw-toggle"><svg class="icon icon-play" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6 3.5 21 12 6 20.5Z"/></svg><svg class="icon icon-pause" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="4" stroke-linecap="butt"/></svg><span>Play</span></button>
             <button type="button" id="gw-start" class="gw-plain" aria-label="Restart playback" title="Restart playback"><svg class="icon icon-restart" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg></button>
             <div class="gw-speed"><select id="gw-speed" aria-label="Playback speed relative to real time">
-              <option value="200">1/200×</option><option value="80" selected>1/80×</option><option value="40">1/40×</option><option value="20">1/20×</option>
-            </select></div>
+              <option value="30">30×</option><option value="60">60×</option><option value="120">120×</option><option value="180" selected>180×</option><option value="360">360×</option></select></div>
             <span class="gw-hint" id="gw-hint">Drag across the waveform to explore the signal.</span>
-            <button type="button" id="gw-sound" title="Play the full plus polarisation at the original pitch"><svg class="icon icon-sound" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Zm13-1q4 4 0 8m3-11q7 7 0 14"/></svg> <span>Hear the chirp</span></button>
+            <button type="button" id="gw-sound" title="Hear the plus signal sped up 20,000 times"><svg class="icon icon-sound" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Zm13-1q4 4 0 8m3-11q7 7 0 14"/></svg> <span>Listen ×20,000</span></button>
           </div>
         </div>
       </div>
       <div class="gw-info">
         <details><summary>About the model</summary>
-          <div class="gw-method"><p>Nonspinning black holes in a quasi-circular orbit, at a luminosity distance of 400 Mpc. The plot shows the two polarisations of the dominant (2, 2) mode. Time zero marks the peak of the mode amplitude.</p><p>The waveforms were computed with ripple’s implementation of IMRPhenomD. The seven mass ratios use separate model waveforms. Changing the detector-frame total mass rescales the signal duration, frequency and strain. Inclination changes the observed polarisations.</p><p>The illustration follows half the phase of the dominant mode during inspiral. The apparent sizes, separation, wavefronts and transition to the remnant are schematic. Stage boundaries are visual guides. The audio plays the plus polarisation at its physical frequencies, with a short fade at each end.</p><p><a href="https://arxiv.org/abs/1508.07253" target="_blank" rel="noopener noreferrer">IMRPhenomD</a> · <a href="https://arxiv.org/abs/2302.05329" target="_blank" rel="noopener noreferrer">ripple</a></p></div>
+          <div class="gw-method"><p>A 10 M☉ compact object spirals towards a 10⁶ M☉ Kerr black hole with dimensionless spin 0.9. Each orbit starts at p₀ = 7 in units of GM/c² and is prograde and equatorial. Select an initial eccentricity, then compare one-hour windows on days 0, 180 and 320 of that inspiral.</p><p>I generated the source-frame polarisations with FastEMRIWaveforms 2.0.0 (FastKerrEccentricEquatorialFlux). The model evolves the orbit using adiabatic fluxes and sums harmonics with interpolated Teukolsky amplitudes. The samples are 2 s apart. The reference frequency 2fφ tracks twice the mean azimuthal frequency. Eccentric orbits radiate at many frequencies.</p><p>The view looks down on the orbital plane. The illustration uses the evolving orbital elements and phases, with periodic geodesic corrections evaluated at the start of each window. The wavefronts and object sizes are schematic. The viewing angle changes the signal, while the orbital view stays fixed. Audio plays the normalised plus signal at 20,000× speed. The CSV contains the full hour at the original cadence.</p><p><a href="https://fastemriwaveforms.readthedocs.io/en/stable/tutorial/Amplitude_tutorial.html" target="_blank" rel="noopener noreferrer">Teukolsky mode amplitudes</a> · <a href="https://github.com/BlackHolePerturbationToolkit/FastEMRIWaveforms" target="_blank" rel="noopener noreferrer">FastEMRIWaveforms</a></p></div>
         </details>
         <button type="button" id="gw-csv"><svg class="icon icon-down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Waveform CSV</button>
       </div>
@@ -109,10 +114,6 @@
       <p>Even when every stellar-mass black hole in a surrounding cluster stays outside an EMRI orbit, its tidal field can change the time between successive pericentre passages. My collaborators and I found that these small timing shifts accumulate and leave an imprint on the gravitational waveform.</p>
       <div class="research-links"><a href="https://arxiv.org/abs/2612.22304" target="_blank" rel="noopener noreferrer">arXiv:2612.22304</a></div></div></article>
   </div></section>
-  <section class="section wrap biography" id="about">
-    <div class="section-head"><span class="index">Background</span><h2>Education and appointments</h2></div>
-    <div class="bio-grid"><div><p>I began by developing high-order numerical methods for fluid dynamics with Prof. Xiaohua Zhang. During my master’s studies with Prof. Jiliang Jing, I used these numerical skills to calculate gravitational radiation from black hole orbits. My doctoral research with Prof. Zhoujian Cao extends this work to EMRI waveforms and black hole spectroscopy.</p><div class="hero-methods"><strong>Research methods</strong><span>Analytical connection formulas · scattering boundary conditions · source integration · high-order numerical evolution</span></div></div><div class="timeline hero-timeline"><div><time>2025 — present</time><span>Ph.D. in Astronomy · Beijing Normal University<span class="degree-note">Expected June 2027</span></span></div><div><time>2024 — 2025</time><span>Research Assistant · Hunan Normal University</span></div><div><time>2021 — 2024</time><span>M.Sc. in Astronomy · Hunan Normal University</span></div><div><time>2016 — 2020</time><span>B.Sc. in Physics · China Three Gorges University</span></div></div></div>
-  </section>
   <section class="section pubs wrap" id="publications">
       <div class="section-head"><span class="index">PUBLICATIONS</span><h2>Publications by topic</h2><p>Six peer-reviewed articles, four preprints and one manuscript in preparation.</p></div>
       <div class="pub-year pub-category"><span>Eccentric inspirals</span><div class="pubs-in-year"><article><span class="pub-type">arXiv · Preprint</span><h3><a href="https://arxiv.org/abs/2612.22304" target="_blank" rel="noopener noreferrer">Gravitational Perturbations on Eccentric Extreme-Mass-Ratio Inspirals from Granular Stellar-Mass Black Holes</a></h3><p>Sheng Long, <strong>Changkai Chen</strong>, Yu Shi, Zhoujian Cao</p></article></div></div>

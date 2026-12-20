@@ -1,30 +1,50 @@
-/* Orbital illustration. All angles, including those of the outgoing wavefronts,
-   come from the same complex (2,2) strain as the plot. Screen radii are schematic. */
+/* Schematic equatorial Kerr orbit. Draw the small body from FEW secular phases
+   with geodesic corrections. Decorative spiral fronts follow twice its azimuth. */
 (() => {
   'use strict';
   const TAU = 2 * Math.PI;
   const clamp = x => Math.max(0, Math.min(1,x));
   const smooth = x => (x=clamp(x), x*x*(3-2*x));
   const NUM = 512;
-  function geometry(model, t, aspect) {
-    const {q, cosI} = model;
-    const a = model.phase(t)/2;
-    const turn = smooth((t+18)/18);
-    const r = .087 * Math.min(1,aspect/1.06);
-    const r1 = r*(2*q/(q+1))**.77, r2 = r*(2/(q+1))**.77;
-    const finalR = r*1.61;
-    const maxSep = Math.min(.61, (.473-r2)*(q+1)/q)*Math.min(1,aspect/1.06);
-    const sep = maxSep*(.19+.81*(model.rate(-720)/model.rate(Math.min(0,t)))**(2/3))*(1-turn);
-    const d = sep/(1+q);
-    const first = [d*Math.cos(a),d*Math.sin(a)*cosI,r1*(1-turn)+finalR*turn];
-    const second = [-d*q*Math.cos(a),-d*q*Math.sin(a)*cosI,r2*(1-turn)];
-    return {first,second,turn,a,cosI,sep,q};
+  function geometry(model,t,aspect) {
+    const a=model.phi(t);
+    const scale=.445*Math.min(aspect,1)/14.05;
+    const rho=scale*model.r(t);
+    return {first:[0,0,.059*Math.min(aspect,1)],second:[rho*Math.cos(a),rho*Math.sin(a),.016],
+            a,cosI:1,turn:0,scale};
   }
-
+  function track(m,t,g) {
+    const canvas=document.getElementById('gw-trace');
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    const dpr=Math.min(devicePixelRatio||1,2);
+    const W=Math.round(w*dpr),H=Math.round(h*dpr);
+    if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H;}
+    const c=canvas.getContext('2d');
+    c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,H);
+    c.translate(W/2,H/2);c.scale(H,-H);
+    function point(u) {
+      const a=m.phi(u),r=g.scale*m.r(u);
+      return [r*Math.cos(a),r*Math.sin(a)];
+    }
+    const period=1000*2/m.freq(t);
+    c.beginPath();
+    for(let u=0;u<=3600;u+=4)c.lineTo(...point(u));
+    c.lineWidth=.0024;c.strokeStyle='rgba(170,224,253,.34)';c.stroke();
+    const trail=Math.min(t,period*.85);
+    for(let i=0;i<36;i++){
+      const start=t-trail+i*trail/36;
+      c.beginPath();
+      for(let k=0;k<=5;k++)c.lineTo(...point(start+k*trail/180));
+      c.strokeStyle='rgba(105,232,255,'+(i+1)/42+')';c.lineWidth=.004;
+      c.stroke();
+    }
+    const [x,y]=point(t);c.beginPath();c.arc(x,y,.024,0,TAU);
+    c.lineWidth=.002;c.strokeStyle='#9fe9ff';c.stroke();
+  }
   // A radial lookup in retarded phase. Its travel time is shortened for visibility.
   function retarded(model,t,out) {
     for(let i=0; i<NUM; ++i) {
-      const u = t-304*i/(NUM-1), p = model.phase(u);
+      const u = t-1050*i/(NUM-1), p = model.phase(u);
       out[4*i] = Math.round(127.5*(1+Math.cos(p)));
       out[4*i+1] = Math.round(127.5*(1+Math.sin(p)));
       out[4*i+2] = Math.round(255*Math.min(1,model.amp(u)/model.peak));
@@ -35,9 +55,9 @@
   const vsrc = '#version 300 es\nin vec2 xy; void main(){gl_Position=vec4(xy,0.,1.);}';
   const fsrc = `#version 300 es
   precision highp float;
-  uniform vec2 resolution, spin2;
+  uniform vec2 resolution;
   uniform vec3 first, second;
-  uniform float viewCos, blend, ring;
+  uniform float viewCos;
   uniform sampler2D wav;
   out vec4 pixel;
 
@@ -68,19 +88,19 @@
     float r=max(body.z, .001);
     float dist=length(z);
     vec2 n=z/(dist+.00001);
-    float d=dist/r-1.-ring*dot(spin2,twice(z));
+    float d=dist/r-1.;
     float a=atan(z.y,z.x);
     float beam=.5+.5*dot(n,vec2(.66,.75)*side);
     float lit=.3+.64*beam+.45*pow(beam,7.);
     float x=abs(d);
-    float detail=cos(5.*a-2.6*log(x+.015)+.4*dot(n,spin2));
+    float detail=cos(5.*a-2.6*log(x+.015));
     float arc=.5+.5*cos(8.*a+18.*log(x+.034)+detail);
     float corona= ( .68*exp(-x*12.)+.32*exp(-x*3.4))*(.64+.31*arc+.1*detail);
     float core=1.55*exp(-x*min(65.,1.15*r/pix));
     float rim=exp(-abs(x-.045)*60.)*.57+exp(-abs(x-.133)*54.)*.11;
     vec3 glow=tint*(lit*(corona*1.6+rim)+.13/(1.+8.*x*x));
     glow+=mix(tint,vec3(1.),.73)*core*(.61+.82*beam);
-    return glow*smoothstep(.002,.025,body.z);
+    return glow*smoothstep(.002,.016,body.z);
   }
   void main(){
     vec2 p=(gl_FragCoord.xy-.5*resolution)/resolution.y;
@@ -108,15 +128,10 @@
     col+=vec3(.028,.091,.12)*exp(-r*r*5.);
     vec3 warm=vec3(1.,.53,.226);
     vec3 cold=vec3(.29,.77,1.);
-    vec3 top=mix(warm,vec3(.98,.76,.49),blend);
+    vec3 top=warm;
     col+=lens(p,first,top,1.,px);
     col+=lens(p,second,cold,-1.,px);
-    float shape=ring*dot(spin2,twice(p-first.xy));
-    float d1=length(p-first.xy)-first.z*(1.+shape);
-    float d2=length(p-second.xy)-second.z*(1.+shape);
-    float sd=min(d1,d2);
-    float k=.024;
-    sd-=k*.25*pow(max(0.,1.-abs(d1-d2)/k),2.)*blend;
+    float sd=min(length(p-first.xy)-first.z,length(p-second.xy)-second.z);
     col=mix(vec3(.001,.004,.009),col,smoothstep(-px,1.4*px,sd+.5*px));
     float edge=smoothstep(.0,.15,min(gl_FragCoord.x,resolution.x-gl_FragCoord.x)/resolution.y);
     col=mix(base,col,.4+.6*edge);
@@ -144,7 +159,7 @@
     gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
     gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0);
     const locations={};
-    for(const name of ['first','second','resolution','spin2','viewCos','blend','ring','wav'])
+    for(const name of ['first','second','resolution','viewCos','wav'])
       locations[name]=gl.getUniformLocation(program,name);
     gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
@@ -158,9 +173,7 @@
       gl.viewport(0,0,w,h);
       gl.uniform2f(locations.resolution,w,h);
       gl.uniform3fv(locations.first,g.first); gl.uniform3fv(locations.second,g.second);
-      gl.uniform2f(locations.spin2,Math.cos(2*g.a),Math.sin(2*g.a));
-      gl.uniform1f(locations.blend,g.turn); gl.uniform1f(locations.viewCos,g.cosI);
-      gl.uniform1f(locations.ring,.06*g.turn*m.amp(t)/m.peak);
+      gl.uniform1f(locations.viewCos,g.cosI);
       retarded(m,t,wave);
       gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,NUM,1,gl.RGBA,gl.UNSIGNED_BYTE,wave);
       gl.drawArrays(gl.TRIANGLES,0,3);
@@ -201,7 +214,7 @@
       c.save();c.translate(w/2,h/2);c.scale(h,-h);
       const pts=[];
       for(let i=0;i<440;i++){
-        const r=i/360, u=t-r*246, phase=m.phase(u)/2;
+        const r=i/360, u=t-r*850, phase=m.phase(u)/2;
         pts.push([r*Math.cos(phase),r*Math.sin(phase),Math.sqrt(m.amp(u)/m.peak)]);
       }
       c.save();c.scale(1,.52+.48*g.cosI);
@@ -220,7 +233,7 @@
         }
       }
       c.restore();
-      const distortion=.06*g.turn*m.amp(t)/m.peak;
+      const distortion=0;
       disc(g.second,false,g.a,distortion);disc(g.first,true,g.a,distortion);
       c.restore();
     };
@@ -245,7 +258,7 @@
       const quality=Math.min(devicePixelRatio||1,2,Math.sqrt(660000/(w*h)));
       const W=Math.round(w*quality), H=Math.round(h*quality);
       if(canvas.width!==W || canvas.height!==H){canvas.width=W;canvas.height=H;}
-      draw(m,t,geometry(m,t,W/H));
+      const g=geometry(m,t,W/H);draw(m,t,g);track(m,t,g);
     };
   };
 })();

@@ -2,16 +2,16 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="陈昌凯，北京师范大学天文学博士研究生。研究黑洞微扰理论、极端质量比旋近引力波波形建模和准正规模。可交互查看双黑洞并合过程与引力波信号。">
+  <meta name="description" content="陈昌凯，北京师范大学天文学博士研究生。研究黑洞微扰理论、极端质量比旋近引力波波形建模和准正规模。可交互查看偏心 Kerr 旋近轨道及其引力波信号。">
   <title>陈昌凯 · 黑洞微扰与引力波研究</title>
   <link rel="canonical" href="https://ironchen1.github.io/zh.html">
   <link rel="alternate" hreflang="en" href="https://ironchen1.github.io/">
-  <link rel="stylesheet" href="styles.css?v=20261220a">
-  <link rel="stylesheet" href="merger.css?v=20261220a">
+  <link rel="stylesheet" href="styles.css?v=20261220emri">
+  <link rel="stylesheet" href="merger.css?v=20261220emri">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <script defer src="assets/waveforms.js?v=1"></script>
-  <script defer src="assets/orbit.js?v=20261220a"></script>
-  <script defer src="assets/merger.js?v=20261220a"></script>
+  <script defer src="assets/emri-data.js?v=1"></script>
+  <script defer src="assets/orbit.js?v=20261220emri"></script>
+  <script defer src="assets/emri.js?v=20261220emri"></script>
 </head>
 <body class="zh">
   <a class="skip" href="#main">跳转到正文</a>
@@ -23,7 +23,7 @@
       <h1>陈昌凯<span class="han-name">Changkai Chen</span></h1>
       <p class="hero-intro">我研究黑洞体系的引力辐射，以及准正规模如何决定并合后的振铃波形。我的主要研究方向是黑洞微扰理论和极端质量比旋近（EMRI）的引力波波形建模。</p>
       <div class="hero-links">
-        <a class="button-primary" href="#waveform"><svg class="icon icon-play" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6 3.5 21 12 6 20.5Z"/></svg> 查看引力波演化</a>
+        <a class="button-primary" href="#waveform"><svg class="icon icon-play" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6 3.5 21 12 6 20.5Z"/></svg> 查看 EMRI 波形</a>
         <a href="https://inspirehep.net/authors/2769419?ui-citation-summary=true" target="_blank" rel="noopener noreferrer">INSPIRE</a>
         <a href="https://github.com/IronChen1" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:ckchen@mail.bnu.edu.cn">邮箱</a>
@@ -31,58 +31,63 @@
     </div>
     <figure class="hero-visual"><div class="portrait-frame"><img alt="陈昌凯" height="441" src="assets/photo.jpg" width="358"/></div></figure>
   </section>
+  <section class="section wrap biography" id="about">
+    <div class="section-head"><span class="index">个人经历</span><h2>学术经历</h2></div>
+    <div class="bio-grid"><div><p>本科期间，我在张小华教授指导下研究流体力学方程的高阶数值算法。硕士期间，我在荆继良教授指导下研究绕黑洞运动的天体产生的引力辐射。博士期间，我在曹周键教授指导下继续研究极端质量比旋近的引力波波形与黑洞谱学。</p><div class="hero-methods"><strong>研究方法</strong><span>解析连接公式 · 散射边界条件 · 源积分 · 高阶数值演化</span></div></div><div class="timeline hero-timeline"><div><time>2025 — 至今</time><span>北京师范大学 · 天文学博士研究生<span class="degree-note">预计 2027 年 6 月毕业</span></span></div><div><time>2024 — 2025</time><span>湖南师范大学 · 科研助理</span></div><div><time>2021 — 2024</time><span>湖南师范大学 · 天文学理学硕士</span></div><div><time>2016 — 2020</time><span>三峡大学 · 物理学理学学士</span></div></div></div>
+  </section>
   <section id="waveform" class="gw" aria-labelledby="gw-title">
     <div class="gw-inner wrap">
       <div class="gw-head">
-        <h2 id="gw-title">双黑洞并合与引力波</h2>
-        <div class="gw-stages" role="group" aria-label="跳转至演化阶段"><button type="button" data-jump="0" aria-pressed="true">旋近</button><button type="button" data-jump="1" aria-pressed="false">并合</button><button type="button" data-jump="2" aria-pressed="false">振铃</button></div>
+        <h2 id="gw-title">偏心 EMRI 引力波形</h2>
+        <div class="gw-stages" role="group" aria-label="自模拟开始经过的时间"><button type="button" data-jump="0" aria-pressed="true">第 0 天</button><button type="button" data-jump="1" aria-pressed="false">第 180 天</button><button type="button" data-jump="2" aria-pressed="false">第 320 天</button></div>
         <button type="button" id="gw-full" class="gw-plain" aria-label="全屏显示" title="全屏显示"><svg class="icon icon-full" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg><svg class="icon icon-exit" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4v6H4m10-6v6h6M4 14h6v6m10-6h-6v6"/></svg></button>
       </div>
       <div class="gw-layout">
         <div class="gw-scene">
-          <canvas id="gw-orbit" width="880" height="340" role="img" aria-label="双黑洞轨道运动及引力波向外传播示意"></canvas>
-          <div class="gw-meter"><div><span>引力波频率</span><b id="gw-frequency">32.2</b> Hz</div><div><span>相对峰值时间</span><b id="gw-time">−212.8</b> ms</div></div>
-          <span class="gw-schematic">轨道示意</span>
-          <div id="gw-bodies">30 + 30 M☉</div>
+          <canvas id="gw-orbit" width="880" height="340" role="img" aria-label="赤道面内的偏心 Kerr 轨道，已放大小天体"></canvas>
+          <canvas id="gw-trace" aria-hidden="true"></canvas>
+          <div class="gw-meter"><div><span>方位角频率的二倍 · 2f<sub>φ</sub></span><b id="gw-frequency">3.00</b> mHz</div>
+          <div><span>窗口内时间</span><b id="gw-time">0.0</b> min</div></div>
+          <span class="gw-schematic">赤道面轨道示意</span>
+          <div id="gw-bodies"></div>
         </div>
         <div class="gw-params">
-          <div class="gw-slider"><div class="gw-line"><label for="gw-mass">总质量</label><output id="gw-mass-out" for="gw-mass">60 M☉</output></div>
-        <input type="range" id="gw-mass" min="20" max="150" step="1" value="60"></div>
-          <div class="gw-ratio"><div class="gw-line"><span id="gw-q-label">质量比 <i>q</i></span><span id="gw-q-value">1 : 1</span></div>
-            <div role="group" aria-labelledby="gw-q-label" class="gw-options"><button type="button" data-ratio="1" aria-label="1 比 1" aria-pressed="true">1</button><button type="button" data-ratio="1.5" aria-label="1.5 比 1" aria-pressed="false">1.5</button><button type="button" data-ratio="2" aria-label="2 比 1" aria-pressed="false">2</button><button type="button" data-ratio="3" aria-label="3 比 1" aria-pressed="false">3</button><button type="button" data-ratio="4" aria-label="4 比 1" aria-pressed="false">4</button><button type="button" data-ratio="6" aria-label="6 比 1" aria-pressed="false">6</button><button type="button" data-ratio="8" aria-label="8 比 1" aria-pressed="false">8</button></div>
-          </div>
-          <div class="gw-slider"><div class="gw-line"><label for="gw-inclination">观测倾角</label><output id="gw-inclination-out" for="gw-inclination">30°</output></div>
-        <input type="range" id="gw-inclination" min="0" max="90" step="1" value="30"></div>
-          <div class="gw-note" id="gw-insight">轨道逐渐收缩，引力波频率随之升高。</div>
+          <div class="gw-model">FastEMRIWaveforms · Teukolsky</div>
+          <div class="gw-ratio"><div class="gw-line" id="gw-ecc-label">初始偏心率 <i>e₀</i></div>
+            <div role="group" aria-labelledby="gw-ecc-label" class="gw-options"><button type="button" data-ecc="0" aria-pressed="false">0.1</button><button type="button" data-ecc="1" aria-pressed="true">0.3</button><button type="button" data-ecc="2" aria-pressed="false">0.5</button></div></div>
+          <div class="gw-ratio"><div class="gw-line" id="gw-view-label">视线与自旋轴的夹角 <i>θ</i></div>
+            <div role="group" aria-labelledby="gw-view-label" class="gw-options"><button type="button" data-view="0" aria-pressed="false">15°</button><button type="button" data-view="1" aria-pressed="true">45°</button><button type="button" data-view="2" aria-pressed="false">75°</button><button type="button" data-view="3" aria-pressed="false">90°</button></div></div>
+          <div class="gw-slider"><div class="gw-line"><label for="gw-distance">光度距离</label><output id="gw-distance-out" for="gw-distance">1.0 Gpc</output></div>
+          <input type="range" id="gw-distance" min="0.5" max="3" step="0.1" value="1"></div>
+          <div class="gw-note" id="gw-insight"></div>
         </div>
         <div class="gw-signal">
           <div class="gw-scale">
-            <span class="gw-strain">应变 (10<sup>−21</sup>)</span>
+            <span class="gw-strain">应变 (10<sup>−22</sup>)</span>
             <div class="gw-legend" role="group" aria-label="偏振分量">
               <button type="button" data-pol="plus" aria-pressed="true" aria-label="加偏振"><span></span>h<sub>+</sub></button>
               <button type="button" data-pol="cross" aria-pressed="true" aria-label="叉偏振"><span></span>h<sub>×</sub></button>
             </div>
-            <button type="button" class="gw-zoom" id="gw-zoom" aria-pressed="false">放大峰值附近</button>
+            <button type="button" class="gw-zoom" id="gw-zoom" aria-pressed="false">放大至 10 分钟</button>
           </div>
           <div class="gw-track">
             <canvas id="gw-plot" width="1080" height="140" aria-hidden="true"></canvas>
             <canvas id="gw-pointer" width="1080" height="140" aria-hidden="true"></canvas>
-            <input type="range" id="gw-seek" min="-720" max="56" step="0.1" value="-720" aria-label="拖动波形查看距峰值的时间" aria-describedby="gw-hint">
+            <input type="range" id="gw-seek" min="0" max="3600" step="1" value="0" aria-label="波形窗口内时间" aria-describedby="gw-hint">
           </div>
           <div class="gw-controls">
             <button class="gw-play" type="button" id="gw-toggle"><svg class="icon icon-play" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6 3.5 21 12 6 20.5Z"/></svg><svg class="icon icon-pause" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="4" stroke-linecap="butt"/></svg><span>播放</span></button>
             <button type="button" id="gw-start" class="gw-plain" aria-label="从头播放" title="从头播放"><svg class="icon icon-restart" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg></button>
             <div class="gw-speed"><select id="gw-speed" aria-label="相对真实时间的播放速度">
-              <option value="200">1/200×</option><option value="80" selected>1/80×</option><option value="40">1/40×</option><option value="20">1/20×</option>
-            </select></div>
+              <option value="30">30×</option><option value="60">60×</option><option value="120">120×</option><option value="180" selected>180×</option><option value="360">360×</option></select></div>
             <span class="gw-hint" id="gw-hint">在波形图上拖动，查看任意时刻的信号。</span>
-            <button type="button" id="gw-sound" title="按原始频率播放整段加偏振信号"><svg class="icon icon-sound" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Zm13-1q4 4 0 8m3-11q7 7 0 14"/></svg> <span>听引力波</span></button>
+            <button type="button" id="gw-sound" title="将加偏振信号加速两万倍播放"><svg class="icon icon-sound" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Zm13-1q4 4 0 8m3-11q7 7 0 14"/></svg> <span>听波形 ×2万</span></button>
           </div>
         </div>
       </div>
       <div class="gw-info">
         <details><summary>模型与数据说明</summary>
-          <div class="gw-method"><p>演示采用光度距离为 400 Mpc 的无自旋、准圆轨道双黑洞系统。图中给出主导模（2, 2）对应的两种偏振，时间零点取在该模振幅达到峰值的时刻。</p><p>波形由 ripple 中的 IMRPhenomD 模型计算。七种质量比分别对应独立计算的波形。改变探测器参考系下的总质量会改变信号的时长、频率和应变。观测倾角决定两种偏振的相对强度。</p><p>旋近阶段的轨道相位取主模相位的一半。黑洞大小、间距、波纹和形成遗留黑洞的过程只作示意，三个阶段的分界用于定位。音频按原始频率播放加偏振信号，首尾作短暂淡入淡出处理。</p><p><a href="https://arxiv.org/abs/1508.07253" target="_blank" rel="noopener noreferrer">IMRPhenomD</a> · <a href="https://arxiv.org/abs/2302.05329" target="_blank" rel="noopener noreferrer">ripple</a></p></div>
+          <div class="gw-method"><p>质量为 10 个太阳质量的致密天体沿顺行赤道轨道绕一颗百万太阳质量的 Kerr 黑洞旋近。中心黑洞的无量纲自旋为 0.9，初始轨道半通径为 7 GM/c²。选择初始偏心率后，可以比较同一条旋近轨道第 0、180、320 天各一小时的信号。</p><p>我使用 FastEMRIWaveforms 2.0.0 的 FastKerrEccentricEquatorialFlux 模型计算了源参考系中的两种偏振。模型根据绝热能流演化轨道，对预先求解 Teukolsky 方程得到的模式振幅进行插值，再将各次谐波叠加为波形。采样间隔为 2 秒。偏心轨道会产生多个频率的引力辐射，图中用平均方位角频率的两倍 2fφ 作为参考。</p><p>轨道图始终从赤道面上方俯视。图中用随时间演化的轨道参数和相位重建轨道，周期性修正取自各窗口起点的测地线。天体大小和波纹仅作示意。改变观测角会改变偏振波形。音频将归一化的加偏振信号加速两万倍播放，CSV 保留完整一小时的原始采样间隔。</p><p><a href="https://fastemriwaveforms.readthedocs.io/en/stable/tutorial/Amplitude_tutorial.html" target="_blank" rel="noopener noreferrer">Teukolsky 模振幅</a> · <a href="https://github.com/BlackHolePerturbationToolkit/FastEMRIWaveforms" target="_blank" rel="noopener noreferrer">FastEMRIWaveforms</a></p></div>
         </details>
         <button type="button" id="gw-csv"><svg class="icon icon-down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> 下载波形 CSV</button>
       </div>
@@ -103,10 +108,6 @@
       <p>即使周围星团中的恒星级黑洞始终位于极端质量比旋近轨道之外，它们的潮汐作用仍会改变小天体连续两次通过近心点的时间间隔。我与合作者发现，这些微小的时间偏移会逐渐累积，进而改变引力波形。</p>
       <div class="research-links"><a href="https://arxiv.org/abs/2612.22304" target="_blank" rel="noopener noreferrer">arXiv:2612.22304</a></div></div></article>
   </div></section>
-  <section class="section wrap biography" id="about">
-    <div class="section-head"><span class="index">个人经历</span><h2>学术经历</h2></div>
-    <div class="bio-grid"><div><p>本科期间，我在张小华教授指导下研究流体力学方程的高阶数值算法。硕士期间，我在荆继良教授指导下研究绕黑洞运动的天体产生的引力辐射。博士期间，我在曹周键教授指导下继续研究极端质量比旋近的引力波波形与黑洞谱学。</p><div class="hero-methods"><strong>研究方法</strong><span>解析连接公式 · 散射边界条件 · 源积分 · 高阶数值演化</span></div></div><div class="timeline hero-timeline"><div><time>2025 — 至今</time><span>北京师范大学 · 天文学博士研究生<span class="degree-note">预计 2027 年 6 月毕业</span></span></div><div><time>2024 — 2025</time><span>湖南师范大学 · 科研助理</span></div><div><time>2021 — 2024</time><span>湖南师范大学 · 天文学理学硕士</span></div><div><time>2016 — 2020</time><span>三峡大学 · 物理学理学学士</span></div></div></div>
-  </section>
   <section class="section pubs wrap" id="publications">
       <div class="section-head"><span class="index">科研论文</span><h2>分方向论文列表</h2><p>已发表论文 6 篇，预印本 4 篇，另有 1 篇稿件准备中。</p></div>
       <div class="pub-year pub-category"><span>偏心旋近波形</span><div class="pubs-in-year"><article><span class="pub-type">arXiv · 预印本</span><h3><a href="https://arxiv.org/abs/2612.22304" target="_blank" rel="noopener noreferrer">Gravitational Perturbations on Eccentric Extreme-Mass-Ratio Inspirals from Granular Stellar-Mass Black Holes</a></h3><p>Sheng Long, <strong>Changkai Chen</strong>, Yu Shi, Zhoujian Cao</p></article></div></div>
